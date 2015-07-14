@@ -1,4 +1,5 @@
 # Apache Web Server
+* better reference link: [here](http://www.cyberciti.biz/faq/howto-install-linux-apache-mariadb-php-lamp-stack-on-centos7-rhel7/)
 
 ## About APM
 * Install Apache, then MySQL, then PHP sequentially.
@@ -24,10 +25,10 @@ ServerSignature Off
 ServerTokens Prod
 
 KeepAlive On
-# systemctl start httpd
-# systemctl enable httpd
+# systemctl start httpd.service; # (version < 7) service httpd start;
+# systemctl enable httpd.service; # (version < 7) chkconfig httpd on;
 ln -s '/usr/lib/systemd/system/httpd.service' '/etc/systemd/system/multi-user.target.wants/httpd.service'
-# service httpd status
+# systemctl is-active httpd.service; # (version < 7) service httpd status;
 Redirecting to /bin/systemctl status  httpd.service
 httpd.service - The Apache HTTP Server
    Loaded: loaded (/usr/lib/systemd/system/httpd.service; enabled)
@@ -55,6 +56,12 @@ rm '/etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service'
 # service iptables status
 # service iptables restart
 Redirecting to /bin/systemctl restart  iptables.service
+```
+ * for CentOS 7.0, simply
+```sh
+# firewall-cmd --permanent --zone=public --add-service=http 
+# firewall-cmd --permanent --zone=public --add-service=https
+# firewall-cmd --reload
 ```
 * Virtual Server Hosting by port
 ```sh
@@ -101,6 +108,14 @@ mysql-libs-5.1.69-1.el6_4.x86_64
 # cp /usr/share/mysql/my-medium.cnf /etc/my.cnf 
 cp: overwrite `/etc/my.cnf'? y
 ```
+ * for MariaDB
+```sh
+# rpm -qa | grep maria
+mariadb-server-5.5.41-2.el7_0.x86_64
+mariadb-5.5.41-2.el7_0.x86_64
+mariadb-libs-5.5.41-2.el7_0.x86_64
+# yum -y install mariadb-server mariadb
+```
 * new method
 ```sh
 # wget http://repo.mysql.com/mysql-community-release-el6-5.noarch.rpm
@@ -120,6 +135,23 @@ bind-address=<external_ip_address_of_mysql_server>
 # check my ip address at: http://www.whatismyip.com/
 # mysql -u root -p
 mysql> 
+```
+ * for MariaDB
+```sh
+# systemctl enable mariadb.service
+# systemctl restart mariadb.service
+# mysql_secure_installation; # set password
+# mysql -u root -p
+Enter password: 
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 2
+Server version: 5.5.41-MariaDB MariaDB Server
+
+Copyright (c) 2000, 2014, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> 
 ```
 
 ### Basic Installation
@@ -176,22 +208,31 @@ mysql> show databases;
 ```sh
 # // yum info php-gd (graphics library), php-imap (email), 
 # yum install php php-devel php-mysql php-odbc php-gd php-imap php-ldap php-xml
+# yum install php-pear php-xmlrpc php-mbstring php-snmp php-soap curl curl-devel
 # rpm -qa | grep php
-php-devel-5.3.3-23.el6_4.x86_64
-php-pdo-5.3.3-23.el6_4.x86_64
-php-gd-5.3.3-23.el6_4.x86_64
-php-cli-5.3.3-23.el6_4.x86_64
-php-mysql-5.3.3-23.el6_4.x86_64
-php-5.3.3-23.el6_4.x86_64
-php-imap-5.3.3-23.el6_4.x86_64
-php-common-5.3.3-23.el6_4.x86_64
-php-xml-5.3.3-23.el6_4.x86_64
-php-odbc-5.3.3-23.el6_4.x86_64
-# rpm -ql php-5.3.3-23.el6_4.x86_64
+php-5.4.16-36.el7_1.x86_64
+php-pear-1.9.4-21.el7.noarch
+php-mysql-5.4.16-36.el7_1.x86_64
+php-cli-5.4.16-36.el7_1.x86_64
+php-devel-5.4.16-36.el7_1.x86_64
+php-process-5.4.16-36.el7_1.x86_64
+php-ldap-5.4.16-36.el7_1.x86_64
+php-soap-5.4.16-36.el7_1.x86_64
+php-pdo-5.4.16-36.el7_1.x86_64
+php-odbc-5.4.16-36.el7_1.x86_64
+php-snmp-5.4.16-36.el7_1.x86_64
+php-common-5.4.16-36.el7_1.x86_64
+php-imap-5.4.16-3.el7.x86_64
+php-xml-5.4.16-36.el7_1.x86_64
+php-gd-5.4.16-36.el7_1.x86_64
+php-mbstring-5.4.16-36.el7_1.x86_64
+php-xmlrpc-5.4.16-36.el7_1.x86_64
+# rpm -ql php-5.4.16-36.el7_1.x86_64
 /etc/httpd/conf.d/php.conf
-/usr/lib64/httpd/modules/libphp5.so <-- !
+/etc/httpd/conf.modules.d/10-php.conf
+/usr/lib64/httpd/modules/libphp5.so
+/usr/share/httpd/icons/php.gif
 /var/lib/php/session
-/var/www/icons/php.gif
 # vi /erc/php.ini; # // form tag를 이용해서 MySQL에 데이터를 입력하면 값이 공백으로 들어가지 않도록 함
 register_globals = On
 # vi /etc/httpd/conf/httpd.conf
@@ -216,7 +257,7 @@ AddType application/x-httpd-php-source .phps
 DirectoryIndex index.html index.html.var index.php
 ############################################################
 ...
-# service httpd restart
+# systemctl restart httpd.service; # (CentOS < 7) service httpd restart;
 # vi /var/www/html/test.php
 <?php
 phpinfo();
