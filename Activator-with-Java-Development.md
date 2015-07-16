@@ -8,7 +8,7 @@
 * Basic Java Development Tools - JDK 1.6+, Ant, Maven: [ref](https://github.com/kimduho/javadev/wiki/Basic-Java-Development-Tools)
 
 ## Installation
-* Download Typesafe Reactive Platform - activator: from [here](http://downloads.typesafe.com/typesafe-activator/1.2.10/typesafe-activator-1.2.10.zip?_ga=1.71404948.682380747.1414621816)
+* Download Typesafe Reactive Platform - activator: from [here](http://downloads.typesafe.com/typesafe-activator/1.2.10/typesafe-activator-1.2.10.zip?_ga=1.71404948.682380747.1414621816), [download homepage - latest](https://www.typesafe.com/get-started)
 * Unzip, add and export PATH
 * Packages: path tree
  * /work/package/activator/  <-- activator binary, environment (you must add to PATH)
