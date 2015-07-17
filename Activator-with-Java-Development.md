@@ -38,6 +38,30 @@
 # ./activator run -Dhttp.port=8000
 ```
 
+## Troubleshooting
+* [error] java.lang.UnsupportedClassVersionError: play/runsupport/classloader/ApplicationClassLoaderProvider : Unsupported major.minor version 52.0
+ * This error is caused by the version mismatch between java and typesafe activator
+ * Latest play framework (e.g. play 2.4.0+, or activator 1.3.0+) requires java 1.8+
+ * So if you want to use java 1.6 or 1.7, downgrade activator to 1.2.x
+```sh
+$ java -version; # check java version first: if java version is 1.8+, downgrade java to 1.7
+java version "1.7.x_xx"
+$ ls /usr/local/activator*; # check activator version next
+$ activator --version
+sbt launcher version 0.13.8
+$ cd /usr/local/; sudo unzip /home/<ID>/install/typesafe-activator-1.2.10.zip; # downgrade activator version
+$ sudo ln -s activator-1.2.10 activator
+$ sudo vi /etc/bashrc
+...
+export PATH=/usr/local/activator:$PATH
+...
+$ source /etc/bashrc
+$ activator --version
+sbt launcher version 0.13.5
+$ cd /home/<ID>/; mkdir -p test; cd test; activator new; # play-java; myapp;
+$ cd myapp; ./activator clean compile
+```
+
 ## Reference Links
 * [Play Framework Documentation - v2.3.x Java Home](https://www.playframework.com/documentation/2.3.x/JavaHome)
 * [Typesafe.com Platform Getting Started](https://typesafe.com/platform/getstarted)
