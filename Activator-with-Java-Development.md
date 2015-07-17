@@ -61,6 +61,29 @@ sbt launcher version 0.13.5
 $ cd /home/<ID>/; mkdir -p test; cd test; activator new; # play-java; myapp;
 $ cd myapp; ./activator clean compile
 ```
+* [error] java.lang.UnsupportedClassVersionError: com/typesafe/config/ConfigException : Unsupported major.minor version 52.0
+ * Java 8 (=52), Java 7 (=51)
+```sh
+$ activator new; # play-java; myapp;
+$ cd myapp; ./activator clean compile last
+...
+java.lang.UnsupportedClassVersionError: com/typesafe/config/ConfigException : Unsupported major.minor version 52.0; // means Java 8 compiler is not supported
+        at java.lang.ClassLoader.defineClass1(Native Method)
+        at java.lang.ClassLoader.defineClass(ClassLoader.java:800)
+...
+$ readlink -f /usr/bin/java
+/usr/java/jdk1.7.0_79/bin/java
+$ update-alternatives --config java
+*  1           /usr/lib/jvm/java-1.7.0-openjdk-1.7.0.79-2.5.5.2.el7_1.x86_64/jre/bin/java
+   2           /usr/java/jdk1.8.0_45/bin/java
+ + 3           /usr/java/jdk1.7.0_79/bin/java
+$ cd /usr/java; ls -aslF
+default -> /usr/java/latest/
+jdk1.7.0_79/
+jdk1.8.0_45/
+latest -> /usr/java/jdk1.8.0_45/
+$ rm latest; ln -s /usr/java/jdk1.7.0_79 latest
+```
 
 ## Reference Links
 * [Play Framework Documentation - v2.3.x Java Home](https://www.playframework.com/documentation/2.3.x/JavaHome)
