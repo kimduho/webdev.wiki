@@ -34,7 +34,17 @@ $ source ~/.bashrc
 ```sh
 $ pyenv virtualenv 2.7.8 virtualenv-test-2.7.8
 $ pyenv shell virtualenv-test-2.7.8
-pyenv-virtualenv: activate virtualenv-hybrid-2.7.8
+pyenv-virtualenv: activate virtualenv-test-2.7.8
 (virtualenv-test-2.7.8) ~$ cd ~/Test; pip install -r Test/requirements.txt
 (virtualenv-test-2.7.8) ~$ pip install http://www.cfilt.iitb.ac.in/biplab/practNLPTools-1.0.tar.gz
+```
+* activate and deactivate
+```sh
+$ pyenv activate virtualenv-test-2.7.8
+$ pyenv deactivate
+```
+* delete virtual environment
+```sh
+$ pyenv uninstall virtualenv-test-2.7.8; // or
+$ rm -r ~/.pyenv/versions/virtualenv-test-2.7.8/
 ```
