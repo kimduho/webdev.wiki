@@ -11,12 +11,12 @@ $ echo export PYENV_HOME=$HOME/.pyenv >> ~/.bashrc
 $ echo export PATH=$PATH:$PYENV_HOME/bin >> ~/.bashrc
 $ echo eval "$(pyenv init -)" >> ~/.bashrc
 $ source ~/.bashrc
-$ pyenv install 2.7.6
+$ pyenv install 2.7.8
+$ pyenv shell 2.7.8
 $ pyenv versions
-* system (set by /home/kimduho/.pyenv/version)
-  2.7.6
-$ pyenv shell 2.7.6
-$ pyenv global 2.7.6
+  system (set by /home/kimduho/.pyenv/version)
+* 2.7.8
+$ pyenv global 2.7.8
 $ pyenv versions
 $ pyenv rehash
 ```
@@ -28,5 +28,13 @@ $ pyenv rehash
 $ git clone https://github.com/yyuu/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
 $ echo eval "$(pyenv virtualenv-init -)" >> ~/.bashrc
 $ source ~/.bashrc
-$ virtualenv
+```
+* virtualenv usage
+ * set "Test" project to virtualenv 2.7.8, install requirements of the project:
+```sh
+$ pyenv virtualenv 2.7.8 virtualenv-test-2.7.8
+$ pyenv shell virtualenv-test-2.7.8
+pyenv-virtualenv: activate virtualenv-hybrid-2.7.8
+(virtualenv-test-2.7.8) ~$ cd ~/Test; pip install -r Test/requirements.txt
+(virtualenv-test-2.7.8) ~$ pip install http://www.cfilt.iitb.ac.in/biplab/practNLPTools-1.0.tar.gz
 ```
