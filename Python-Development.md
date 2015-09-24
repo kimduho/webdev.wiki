@@ -2,6 +2,7 @@
 
 ## pyenv management
 * pyenv installation
+ * more information: [here](https://github.com/yyuu/pyenv#readme)
 ```sh
 $ whoami
 kimduho
@@ -18,4 +19,14 @@ $ pyenv shell 2.7.6
 $ pyenv global 2.7.6
 $ pyenv versions
 $ pyenv rehash
+```
+
+## virtualenv management
+* virtualenv installation
+ * more information: [here](https://github.com/yyuu/pyenv-virtualenv)
+```sh
+$ git clone https://github.com/yyuu/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
+$ echo eval "$(pyenv virtualenv-init -)" >> ~/.bashrc
+$ source ~/.bashrc
+$ virtualenv
 ```
