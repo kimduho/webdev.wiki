@@ -1,4 +1,8 @@
 # Python Development
+## prerequisites
+```sh
+# yum install zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel
+```
 
 ## pyenv management
 * pyenv installation
@@ -6,7 +10,8 @@
 ```sh
 $ whoami
 kimduho
-$ git clone git://github.com/yyuu/pyenv.git ~/.pyenv; // should install in each user's root path
+$ git clone git://github.com/yyuu/pyenv.git ~/.pyenv; // should install in each user's root path // (1) or
+$ curl -L https://raw.githubusercontent.com/yyuu/pyenv-installer/master/bin/pyenv-installer | bash; // (2)
 $ echo export PYENV_HOME=$HOME/.pyenv >> ~/.bashrc
 $ echo export PATH=$PATH:$PYENV_HOME/bin >> ~/.bashrc
 $ echo eval "$(pyenv init -)" >> ~/.bashrc
