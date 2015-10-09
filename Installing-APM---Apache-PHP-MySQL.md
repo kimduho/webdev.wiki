@@ -100,7 +100,8 @@ COMMIT
 ## Install MySQL for Apache / Apache2
 ### Basic Preparation
 ```sh
-# yum install mysql-server
+# yum install mysql-server; // (1) or
+# yum install mariadb-server mariadb mariadb-libs; // (2)
 # rpm -qa | grep mysql
 mysql-5.1.69-1.el6_4.x86_64
 mysql-server-5.1.69-1.el6_4.x86_64
@@ -114,7 +115,7 @@ cp: overwrite `/etc/my.cnf'? y
 mariadb-server-5.5.41-2.el7_0.x86_64
 mariadb-5.5.41-2.el7_0.x86_64
 mariadb-libs-5.5.41-2.el7_0.x86_64
-# yum -y install mariadb-server mariadb
+# yum -y install mariadb-server mariadb mariadb-libs
 ```
 * new method
 ```sh
