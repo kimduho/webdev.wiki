@@ -11,7 +11,7 @@ $ sudo yum install python mysql
 $ sudo yum install apache mod_wsgi
 $ python setup.py install; // install 'pip'
 $ pip install mod_wsgi; // or
-$ sudo yum install mod_wsgi; // basically, this is also possible
+$ sudo yum install mod_wsgi-httpd; // basically, this is also possible
 $ pip install django
 $ pip install django-admin
 ```
