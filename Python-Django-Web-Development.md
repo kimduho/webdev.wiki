@@ -224,6 +224,44 @@ $ vi ./myapp/urls.py
 urlpatterns = [
     url(r'^time_t2/$', 'myapp.views.current_datetime_template2', name='time'),
 ]
+$ vi ./myapp/settings.py
+...
+TIME_ZONE = 'America/Los_Angeles'   # TIME_ZONE = 'UTC'  # TIME_ZONE = 'America/Chicago'
+...
+PROJECT_ROOT = os.path.dirname(__file__)
+SETTINGS_PATH = os.path.normpath(PROJECT_ROOT)
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [os.path.join(SETTINGS_PATH, 'templates')],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+...
 $ python ./manage.py runserver 8090;
 $ wget http://localhost:8090/time_t2/;
+```
+ * example: Template file + render_to_response()
+```sh
+$ vi views.py
+from django.shortcuts import render_to_response
+...
+def current_datetime_template_render(request):
+    now = datetime.datetime.now()
+    return render_to_response("currentdateView.html", Context({'current_date': now}))
+...
+$ vi urls.py
+urlpatterns = [
+    url(r'^time_tr/$', 'myapp.views.current_datetime_template_render', name='time'),
+]
+$ python ./manage.py runserver 8090;
+$ wget http://localhost:8090/time_tr/;
 ```
