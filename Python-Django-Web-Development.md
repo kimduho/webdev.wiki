@@ -18,7 +18,7 @@ $ sudo yum install mod_wsgi-httpd; // basically, this is also possible
 * Installation
 ```sh
 $ pip install django
-$ pip install django-admin
+$ pip install django-admin-tools
 ```
 * Checks
 ```sh
