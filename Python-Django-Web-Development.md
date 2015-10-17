@@ -182,7 +182,7 @@ Duho
 >>> t3.render(c3)
 'Hello, Duho Kim.'
 ```
- * example
+ * example: Inline Template
 ```sh
 $ vi ./myapp/views.py
 from django.template import Template, Context
@@ -200,4 +200,30 @@ urlpatterns = [
 ]
 $ python ./manage.py runserver 8090;
 $ wget http://localhost:8090/time_t/;
+```
+ * example: Template file
+```sh
+$ mkdir -p ./myapp/templates/;
+$ vi ./myapp/templates/currentdateView.html;
+<html>
+<body>
+    <p>Current Time: {{ current_date }}.<br/></p>
+</body>
+</html>
+$ vi ./myapp/views.py
+from django.template import Template, Context, loader
+from django.http import HttpResponse
+import datetime
+
+def current_datetime_template2(request):
+    now = datetime.datetime.now()
+    t = loader.get_template("currentdateView.html")
+    html = t.render(Context({'current_date': now}))
+    return HttpResponse(html)
+$ vi ./myapp/urls.py
+urlpatterns = [
+    url(r'^time_t2/$', 'myapp.views.current_datetime_template2', name='time'),
+]
+$ python ./manage.py runserver 8090;
+$ wget http://localhost:8090/time_t2/;
 ```
