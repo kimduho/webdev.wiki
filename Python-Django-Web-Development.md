@@ -47,7 +47,7 @@ INSTALLED_APPS = (
 ```sh
 $ python manage.py runmodwsgi
 ```
-* django-admin-bootstrapped
+ * django-admin-bootstrapped
 ```sh
 $ pip install django-admin-bootstrapped;
 ```
@@ -101,4 +101,42 @@ Available subcommands:
     testserver
     validate
 Note that only Django core commands are listed as settings are not properly configured (error: Requested setting INSTALLED_APPS, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.).
+```
+* hello django project
+```sh
+$ django-admin.py startproject MyApp; // create a new <MyApp> project
+$ cd ./myapp; tree;
+.
+├── db.sqlite3; // default database (MySQL / SQLite 3 / PostgreSQL) settings
+├── manage.py; // main program
+└── myapp
+    ├── __init__.py; // treat the directory as a package (or a group of modules)
+    ├── settings.py; // Settings/configuration
+    ├── urls.py; // django website urls
+    └── wsgi.py
+
+1 directory, 5 files
+$ python manage.py migrate; // database creation or synchronization
+$ python manage.py runserver; // or start django web server with the port 8080
+$ python manage.py runserver 8090; // or start with the specific port 8090
+$ python manage.py runserver 0.0.0.0:8090;
+$ wget http://localhost:8090/;
+```
+ * create: views.py
+```
+from django.http import HttpResponse
+
+def test(request):
+    return HttpResponse('Hello, Duho!')
+```
+ * modify: urls.py
+```
+urlpatterns = [
+    url(r'^test/$', 'myapp.views.test', name='test'),
+]
+```
+ * check
+```sh
+$ python ./manage.py runserver 8090;
+$ wget http://localhost:8090/test/;
 ```
