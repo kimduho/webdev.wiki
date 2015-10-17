@@ -4,14 +4,19 @@
 ```sh
 $ hostname; // check hostname
 $ hostname -f; /// check hostname with fully qualified domain name (FQDN)
-```
-* Installation
-```sh
 $ sudo yum install python mysql
-$ sudo yum install apache mod_wsgi
+$ sudo yum install httpd httpd-devel
+$ rpm -qa | grep httpd
+$ sudo updatedb; locate apxs
+/usr/bin/apxs
+/usr/share/man/man1/apxs.1.gz
+$ sudo yum install mod_wsgi
 $ python setup.py install; // install 'pip'
 $ pip install mod_wsgi; // or
 $ sudo yum install mod_wsgi-httpd; // basically, this is also possible
+```
+* Installation
+```sh
 $ pip install django
 $ pip install django-admin
 ```
