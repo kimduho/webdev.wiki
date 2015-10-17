@@ -122,21 +122,25 @@ $ python manage.py runserver 8090; // or start with the specific port 8090
 $ python manage.py runserver 0.0.0.0:8090;
 $ wget http://localhost:8090/;
 ```
- * create: views.py
-```
+* simple view test
+```sh
+$ vi views.py
 from django.http import HttpResponse
+import datetime
 
 def test(request):
     return HttpResponse('Hello, Duho!')
-```
- * modify: urls.py
-```
+
+def current_datetime(request):
+    now = datetime.datetime.now()
+    html = "<html><body>It is now %s.</body></html>" % now
+    return HttpResponse(html)
+$ vi urls.py
 urlpatterns = [
     url(r'^test/$', 'myapp.views.test', name='test'),
+    url(r'^time/$', 'myapp.views.current_datetime', name='time'),
 ]
-```
- * check
-```sh
 $ python ./manage.py runserver 8090;
 $ wget http://localhost:8090/test/;
+$ wget http://localhost:8090/time/;
 ```
