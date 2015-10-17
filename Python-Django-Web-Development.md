@@ -124,7 +124,7 @@ $ wget http://localhost:8090/;
 ```
 * simple view test
 ```sh
-$ vi views.py
+$ vi ./myapp/views.py;
 from django.http import HttpResponse
 import datetime
 
@@ -133,14 +133,22 @@ def test(request):
 
 def current_datetime(request):
     now = datetime.datetime.now()
-    html = "<html><body>It is now %s.</body></html>" % now
+    html = "<html><body>Current time is %s.</body></html>" % now
     return HttpResponse(html)
-$ vi urls.py
+
+def hours_plus(request, offset):
+    offset = int(offset)
+    dt = datetime.datetime.now() + datetime.timedelta(hours=offset)
+    html = "<html><body>In %s hour(s), it will be %s.</body></html>" %(offset, dt)
+    return HttpResponse(html)
+$ vi ./myapp/urls.py;
 urlpatterns = [
     url(r'^test/$', 'myapp.views.test', name='test'),
     url(r'^time/$', 'myapp.views.current_datetime', name='time'),
+    url(r'^time/hoursplus/(\d+)/$', 'myapp.views.hours_plus', name='time'),
 ]
 $ python ./manage.py runserver 8090;
 $ wget http://localhost:8090/test/;
 $ wget http://localhost:8090/time/;
+$ wget http://localhost:8090/hoursplus/10/;
 ```
