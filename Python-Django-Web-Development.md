@@ -116,7 +116,25 @@ $ cd ./myapp; tree;
     └── wsgi.py
 
 1 directory, 5 files
-$ python manage.py migrate; // database creation or synchronization
+$ python manage.py syncdb; // database synchronization (delete database and recreate tables with new model)
+Operations to perform:
+  Synchronize unmigrated apps: staticfiles, messages
+  Apply all migrations: admin, contenttypes, auth, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+  Installing custom SQL...
+Running migrations:
+  No migrations to apply.
+
+You have installed Django's auth system, and don't have any superusers defined.
+Would you like to create one now? (yes/no): yes
+Username (leave blank to use 'duho'): duho
+Email address: duho@mydomain.com
+Password: 
+Password (again): 
+Superuser created successfully.
+$ python manage.py migrate; // database migration
 $ python manage.py runserver; // or start django web server with the port 8080
 $ python manage.py runserver 8090; // or start with the specific port 8090
 $ python manage.py runserver 0.0.0.0:8090;
