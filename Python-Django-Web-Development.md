@@ -122,6 +122,10 @@ $ python manage.py runserver 8090; // or start with the specific port 8090
 $ python manage.py runserver 0.0.0.0:8090;
 $ wget http://localhost:8090/;
 ```
+ * django shell
+```sh
+$ python ./manage.py shell;
+```
 * simple view test
 ```sh
 $ vi ./myapp/views.py;
@@ -150,5 +154,50 @@ urlpatterns = [
 $ python ./manage.py runserver 8090;
 $ wget http://localhost:8090/test/;
 $ wget http://localhost:8090/time/;
-$ wget http://localhost:8090/hoursplus/10/;
+$ wget http://localhost:8090/time/hoursplus/10/;
+```
+* simple template (html form) test
+ * django shell test
+```sh
+$ python ./manage.py shell;
+>>> from django.Template import Template, Context
+>>> t = Template("My name is {{ name }}.")
+>>> print t
+<django.template.Template object at 0xa8c3e35d>
+>>> c = Context({"name": "Duho"})
+>>> t.render(c)
+'My name is Duho.'
+>>> person = {'name': 'Duho', 'age': '30'}
+>>> person.name
+Duho
+>>> t2 = Template('{{ person.name }} is {{ person.age }} years old.')
+>>> c2 = Context({'person': person})
+>>> t2.render(c2)
+'Duho is 30 years old.'
+>>> class Person(object):
+...     def __init__(self, first_name, last_name):
+...         self.first_name, self.last_name = first_name, last_name
+>>> t3 = Template('Hello, {{ person.first_name }} {{ person.last_name }}.')
+>>> c3 = Context({'person': Person('Duho', 'Kim')})
+>>> t3.render(c3)
+'Hello, Duho Kim.'
+```
+ * example
+```sh
+$ vi ./myapp/views.py
+from django.template import Template, Context
+from django.http import HttpResponse
+import datetime
+
+def current_datetime_template(request):
+    now = datetime.datetime.now()
+    t = Template("<html><body>Current time is {{ current_date }}.</html></body>")
+    html = t.render(Context({'current_date': now}))
+    return HttpResponse(html)
+$ vi ./myapp/urls.py
+urlpatterns = [
+    url(r'^time_t/$', 'myapp.views.current_datetime_template', name='time'),
+]
+$ python ./manage.py runserver 8090;
+$ wget http://localhost:8090/time_t/;
 ```
