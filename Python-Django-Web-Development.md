@@ -283,3 +283,100 @@ urlpatterns = [
 $ python ./manage.py runserver 8090;
 $ wget http://localhost:8090/time_tr/;
 ```
+ * example: url patterns + input variations
+```sh
+$ mkdir ./test/; vi ./test/admin.py;
+from django.contrib import admin
+
+# Register your models here.
+$ vi ./test/__init__.py;
+
+$ vi ./test/models.py;
+from django.db import models
+
+# Create your models here.
+$ vi ./test/views.py;
+from django.shortcuts import render
+
+# Create your views here.
+$ vi ./test/urls.py;
+from keys import authentication
+
+__author__ = 'Duho Kim'
+
+from django.conf.urls import url
+
+urlpatterns = [
+    #ex: /test/validate/
+    url(r'^(?P<val_type>\s+)$', example.validate0, name="validate0"),
+    url(r'^validate1/$', example.validate1, name="validate1"),
+    url(r'^validate2/(\d+)/(\d+)$', example.validate2, name="validate2"),
+    url(r'^validate3/(?P<val_type>\s+)/(?P<key>[0-9]+)$', example.validate3, name="validate3"),
+
+    # ex: /test/532/
+    #url(r'^(?P<val_type>[0-9]+)/$', example.validate4, name='validate4'),
+    url(r'^(?P<val_type>\d+)/$', example.validate4, name='validate4'),
+
+    # ex: /test/validate5/532/
+    url(r'^validate5/(?P<val_type>[0-9]+)/$', example.validate5, name='validate5'),
+
+    # ex: /test/validate6/s532a/
+    # ex: /test/validate6/s532a
+    url(r'^validate6/(?P<val_type>\w+)/+$', example.validate6, name='validate6'),
+
+    # ex: /test/validate7/key/s8329a7a/
+    url(r'^validate7/(?P<val_type>\w+)/(?P<key_val>\w+)/+$', example.validate7, name='validate7'),
+
+    # ex: /test/validate8/key/
+    url(r'^validate8/(?P<val_type>\s+)/$', example.validate8, name='validate8'),
+]
+$ vi ./test/example.py;
+#-*- coding: utf-8 -*-
+from django.http import HttpResponse
+from django.views.decorators.csrf import csrf_exempt
+
+__author__ = 'Duho Kim'
+
+@csrf_exempt
+def validate(request, val_type, key_val):    # variable names should be same with those in urls.py
+    response = "val_type: " + val_type + ", key_val: " + key_val
+    return HttpResponse(response)
+$ vi ./myapp/settings.py;
+...
+INSTALLED_APPS = (
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'test', # add sub directory 'test'
+)
+...
+$ from django.conf.urls import include, url
+from django.contrib import admin
+
+urlpatterns = [
+    url(r'test/', include('test.urls')),     # include sub directory 'test'
+    url(r'^admin/', include(admin.site.urls)),
+]
+$ tree
+.
+├── db.sqlite3
+├── test
+│   ├── admin.py
+│   ├── example.py
+│   ├── __init__.py
+│   ├── models.py
+│   ├── urls.py
+│   └── views.py
+├── manage.py
+├── manager
+└── myapp
+    ├── __init__.py
+    ├── settings.py
+    ├── urls.py
+    └── wsgi.py
+$ python ./manage.py migrate; python ./manage.py runserver;
+$ wget http://localhost:8000/test/validate/key/s3297d32/;
+```
