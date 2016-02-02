@@ -10,6 +10,17 @@
 ## Installation
 * Download Typesafe Reactive Platform - activator: from [typesafe-activator-1.3.7-minimal.zip](https://downloads.typesafe.com/typesafe-activator/1.3.7/typesafe-activator-1.3.7-minimal.zip), [typesafe-activator-1.2.10.zip](http://downloads.typesafe.com/typesafe-activator/1.2.10/typesafe-activator-1.2.10.zip?_ga=1.71404948.682380747.1414621816), [download homepage - latest](https://www.typesafe.com/get-started)
 * Unzip, add and export PATH
+```sh
+# cd /data1/workspaces/install/; wget https://downloads.typesafe.com/typesafe-activator/1.3.7/typesafe-activator-1.3.7-minimal.zip;
+# cd /usr/local/; unzip /data1/workspaces/install/typesafe-activator-1.3.7-minimal.zip;
+# ln -s activator-1.3.7-minimal activator;
+# echo "export PATH=/usr/local/activator:$PATH" >> /etc/bashrc
+# source /etc/bashrc
+# which activator
+/usr/local/activator/activator
+# activator --version
+sbt launcher version 0.13.8
+```
 * Packages: path tree
  * /work/package/activator/  <-- activator binary, environment (you must add to PATH)
  * /work/package/bootstrap/  <-- bootstrap.js, bootstrap.css
