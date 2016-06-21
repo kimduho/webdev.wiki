@@ -4,6 +4,22 @@
 # yum install zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel
 ```
 
+## virtualenv management
+* installation
+```sh
+$ sudo apt-get install build-essential autoconf libtool python3 python3-pip python-dev python3-dev
+$ sudo apt-get install python-virtualenv
+$ pip install --upgrade pip virtualenv
+```
+* using virtualenv
+```sh
+$ virtualenv --python=/usr/bin/python3 ~/src/project/env
+$ source ~/src/project/env/bin/activate
+(env) $ pip install --upgrade pip
+(env) $ pip freeze
+$ deactivate
+```
+
 ## pyenv management
 * pyenv installation
  * more information: [here](https://github.com/yyuu/pyenv#readme)
